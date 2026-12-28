@@ -17,23 +17,28 @@ $base = '/';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
 
     <!-- Police Poppins -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
-<style>
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Poppins', sans-serif;
-        color: black;
-    }
+    <style>
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            color: black;
+        }
 
-    body {
-        font-family: 'Inter', sans-serif;
-    }
-</style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
 </head>
 
 <body class="bg-[#F8FAFC]">
@@ -64,9 +69,9 @@ $base = '/';
 
                 <!-- DASHBOARD -->
                 <li>
-                    <a href="<?= $base ?>dashboard.php"
+                    <a href="<?= $base ?>index.php"
                         class="rounded p-2 w-52 flex items-center gap-3
-                        <?= $page == 'dashboard.php' ? 'bg-white text-[#991B1B]' : 'text-white hover:bg-red-700' ?>
+                        <?= $page == 'index.php' ? 'bg-white text-[#991B1B]' : 'text-white hover:bg-red-700' ?>
                         transition duration-300">
 
                         <i class="fa-solid fa-gauge"></i>
@@ -145,6 +150,17 @@ $base = '/';
                     </a>
                 </li>
 
+                <li>
+                    <a href="<?= $base ?>deconnexion.php"
+                        class="rounded p-2 w-52 flex items-center gap-3
+                        <?= $page == 'deconnexion.php' ? 'bg-white text-[#991B1B]' : 'text-white hover:bg-red-700' ?>
+                        transition duration-300">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Déconnexion</span>
+
+                    </a>
+                </li>
+
             </ul>
 
         </aside>
@@ -206,7 +222,7 @@ $base = '/';
                 <ul class="flex flex-col gap-2">
 
                     <li>
-                        <a href="<?= $base ?>dashboard.php"
+                        <a href="<?= $base ?>index.php"
                             class="block p-3 rounded text-white hover:bg-red-700">
                             <i class="fa-solid fa-gauge mr-3"></i>
                             Dashboard
@@ -261,6 +277,13 @@ $base = '/';
                         </a>
                     </li>
 
+                    <a href="<?= $base ?>deconnexion.php"
+                        class="block p-3 rounded text-white hover:bg-red-700">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Déconnexion</span>
+
+                    </a>
+
                 </ul>
             </div>
 
@@ -268,48 +291,45 @@ $base = '/';
             <main class="pt-16 ml-3 mr-3 min-w-0">
 
 
-      
-
-    <script>
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const overlay = document.getElementById('overlay');
-
-        menuBtn.addEventListener('click', function () {
-
-            mobileMenu.classList.toggle('hidden');
-            overlay.classList.toggle('hidden');
-
-            const menuOuvert = !mobileMenu.classList.contains('hidden');
-
-            menuBtn.innerHTML = menuOuvert
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
-        });
-
-        overlay.addEventListener('click', function () {
-            mobileMenu.classList.add('hidden');
-            overlay.classList.add('hidden');
-
-            menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(function (lien) {
-            lien.addEventListener('click', function () {
-                mobileMenu.classList.add('hidden');
-                overlay.classList.add('hidden');
-            });
-        });
-
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                mobileMenu.classList.add('hidden');
-                overlay.classList.add('hidden');
-
-                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            }
-        });
-    </script>
 
 
+                <script>
+                    const menuBtn = document.getElementById('menuBtn');
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    const overlay = document.getElementById('overlay');
 
+                    menuBtn.addEventListener('click', function() {
+
+                        mobileMenu.classList.toggle('hidden');
+                        overlay.classList.toggle('hidden');
+
+                        const menuOuvert = !mobileMenu.classList.contains('hidden');
+
+                        menuBtn.innerHTML = menuOuvert ?
+                            '<i class="fa-solid fa-xmark"></i>' :
+                            '<i class="fa-solid fa-bars"></i>';
+                    });
+
+                    overlay.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        overlay.classList.add('hidden');
+
+                        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    });
+
+                    mobileMenu.querySelectorAll('a').forEach(function(lien) {
+                        lien.addEventListener('click', function() {
+                            mobileMenu.classList.add('hidden');
+                            overlay.classList.add('hidden');
+                        });
+                    });
+
+                    document.addEventListener('keydown', function(event) {
+                        if (event.key === 'Escape') {
+                            mobileMenu.classList.add('hidden');
+                            overlay.classList.add('hidden');
+
+                            menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                        }
+                    });
+                </script>

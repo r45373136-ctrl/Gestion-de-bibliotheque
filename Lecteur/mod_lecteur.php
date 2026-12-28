@@ -50,6 +50,11 @@ if (!$lecteurTrouve) {
 
 $lecteur = $_SESSION['lecteurs'][$indexLecteur];
 
+if (!isset($_SESSION['utilisateur_connecte'])) {
+    header("Location: ../connexion.php");
+    exit();
+}
+
 include '../menu.php';
 ?>
 

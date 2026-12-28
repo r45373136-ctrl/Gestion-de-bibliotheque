@@ -3,6 +3,11 @@ require_once '../dates.php';
 
 $livres = $_SESSION['livres'];
 
+if (!isset($_SESSION['utilisateur_connecte'])) {
+    header("Location: ../connexion.php");
+    exit();
+}
+
 include '../menu.php';
 ?>
 

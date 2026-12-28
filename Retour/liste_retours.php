@@ -5,6 +5,11 @@ $emprunts = $_SESSION['emprunts'];
 $livres = $_SESSION['livres'];
 $lecteurs = $_SESSION['lecteurs'];
 
+if (!isset($_SESSION['utilisateur_connecte'])) {
+    header("Location: ../connexion.php");
+    exit();
+}
+
 include '../menu.php';
 ?>
 
